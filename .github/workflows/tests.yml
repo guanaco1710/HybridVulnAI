@@ -18,8 +18,8 @@ jobs:
           python-version: "3.12"
       - name: Instalar nmap (lo exigen los tests del escáner)
         run: sudo apt-get update && sudo apt-get install -y nmap
-      - name: Instalar WeasyPrint (test del PDF) y coverage
-        run: pip install weasyprint coverage
+      - name: Instalar dependencias de Python (WeasyPrint y coverage)
+        run: pip install -r requirements.txt
       - name: Ejecutar tests con cobertura
         run: coverage run -m unittest discover -s tests -t . -v
       - name: Exigir 100% de cobertura (líneas y ramas)

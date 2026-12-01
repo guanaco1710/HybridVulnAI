@@ -1,0 +1,16 @@
+# Dependencias de Python de hybridVuln AI.
+# El núcleo solo usa la biblioteca estándar (Python 3.10+): sin estos paquetes la herramienta funciona,
+# pero sin PDF y sin poder medir la cobertura de los tests.
+#
+# Instalar (en Kali, dentro de un entorno virtual por el error "externally-managed-environment"):
+#   python3 -m venv --system-site-packages .venv && . .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# Fuera de Python también hacen falta: nmap, nuclei (+ plantillas: nuclei -ut) y una IA (API key en
+# el .env u Ollama). Ver README.
+
+# Informe en PDF (opcional: sin esto solo se genera el Markdown). En Debian/Kali: apt install python3-weasyprint
+weasyprint>=69.0
+
+# Solo para ejecutar los tests con cobertura (se exige el 100 %); no hace falta para usar la herramienta
+coverage>=7.17
