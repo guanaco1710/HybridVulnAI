@@ -36,7 +36,7 @@ objetivos ─► validación ─► nmap (XML) ─► parseo ─► nuclei ─�
 
 ## Requisitos
 
-- Linux/macOS con **Python 3.10+** (solo biblioteca estándar, sin `pip install`).
+- Linux/macOS con **Python 3.10+**. El núcleo solo usa la biblioteca estándar; las dependencias opcionales (WeasyPrint para el PDF y `coverage` para los tests) están en [requirements.txt](requirements.txt): `pip install -r requirements.txt` (en Kali, dentro de un entorno virtual: `python3 -m venv --system-site-packages .venv && . .venv/bin/activate`).
 - **nmap** instalado (`sudo apt install nmap`).
 - El script NSE **vulners** (incluido en las instalaciones habituales de nmap) para el perfil por defecto.
 - **WeasyPrint** para el PDF (`sudo apt install python3-weasyprint`). Opcional: sin él se genera solo el Markdown y se avisa.
@@ -199,7 +199,7 @@ docs/agentes.md   # subagentes de Claude Code del proyecto
 python3 -m unittest discover -s tests -t .
 ```
 
-El proyecto exige **100 % de cobertura** (líneas y ramas; configurado en `.coveragerc` con `fail_under = 100`). Para comprobarlo en local necesitas `coverage` (`sudo apt install python3-coverage`, o `pip install coverage` en un entorno virtual):
+El proyecto exige **100 % de cobertura** (líneas y ramas; configurado en `.coveragerc` con `fail_under = 100`). Para comprobarlo en local necesitas `coverage` (incluido en `requirements.txt`, o `sudo apt install python3-coverage`):
 
 ```bash
 coverage run -m unittest discover -s tests -t .
