@@ -36,12 +36,14 @@ objetivos ─► validación ─► nmap (XML) ─► parseo ─► nuclei ─�
 
 ## Requisitos
 
+> Guía completa paso a paso: [docs/instalacion.md](docs/instalacion.md).
+
 - Linux/macOS con **Python 3.10+**. El núcleo solo usa la biblioteca estándar; las dependencias opcionales (WeasyPrint para el PDF y `coverage` para los tests) están en [requirements.txt](requirements.txt): `pip install -r requirements.txt` (en Kali, dentro de un entorno virtual: `python3 -m venv --system-site-packages .venv && . .venv/bin/activate`).
 - **nmap** instalado (`sudo apt install nmap`).
 - El script NSE **vulners** (incluido en las instalaciones habituales de nmap) para el perfil por defecto.
-- **WeasyPrint** para el PDF (`sudo apt install python3-weasyprint`). Opcional: sin él se genera solo el Markdown y se avisa.
+- **WeasyPrint** para el PDF (en `requirements.txt`, o `sudo apt install python3-weasyprint`). Opcional: sin él se genera solo el Markdown y se avisa.
 - **nuclei** con sus plantillas descargadas (se ejecuta por defecto; si no está instalado se avisa y se escanea sin él): tras instalarlo, ejecuta **una vez** `nuclei -ut`. El escaneo no descarga nada por su cuenta (`-duc`); actualiza las plantillas tú, cuando quieras, con ese mismo comando.
-- Al menos una IA: una **API key** de un proveedor online o **Ollama** en marcha con un modelo descargado. Sin ninguna, solo se guarda el XML de nmap.
+- Al menos una IA: una **API key** de un proveedor online o **Ollama** en marcha con un modelo descargado. Sin IA ni nuclei, solo se guarda el XML de nmap; con nuclei y sin IA se genera el informe con los datos de nmap y nuclei.
 
 ## Instalación y preparación de Ollama
 
@@ -189,8 +191,16 @@ escaner_ia/
 ├── nvd.py        # verificación opcional de CVE en NVD
 ├── informe.py    # generación del informe (Markdown y HTML)
 └── pdf.py        # HTML -> PDF con WeasyPrint
-tests/            # pruebas unitarias
-docs/agentes.md   # subagentes de Claude Code del proyecto
+tests/            # pruebas unitarias (100 % de cobertura exigida)
+docs/
+├── instalacion.md  # guía de instalación paso a paso
+└── agentes.md      # subagentes de Claude Code del proyecto
+scripts/
+└── escaneo_nocturno.sh  # escaneo diario para cron (ajusta las subredes)
+.github/workflows/tests.yml  # CI: tests + cobertura (check obligatorio de main)
+requirements.txt  # dependencias de Python (WeasyPrint opcional, coverage para los tests)
+.coveragerc       # configuración de cobertura (fail_under = 100)
+.env.example      # plantilla del .env (API key de la IA); copia a .env, que no se sube a git
 ```
 
 ## Tests
